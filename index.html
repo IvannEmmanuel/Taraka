@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Municipality of Taraka</title>
+  <style>
+    /* Reset body spacing and disable scroll */
+    html, body {
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      height: 100%;
+    }
+
+    /* Header */
+    .header {
+      background-color: #6aa7d4;
+      border: 1px solid #000;
+      text-align: center;
+    }
+
+    .title {
+      font-family: "Times New Roman", serif;
+      font-size: 28px;
+      letter-spacing: 2px;
+      color: #000;
+      margin: 0;
+      padding: 20px 0;
+    }
+
+    /* Navigation */
+    .nav {
+      background-color: #fff;
+      border-top: 1px solid #000;
+      border-bottom: 1px solid #000;
+      font-weight: bold;
+      font-family: Arial, sans-serif;
+      font-size: 16px;
+      padding: 5px 0;
+    }
+
+    .nav span {
+      margin: 0 10px;
+      cursor: pointer;
+    }
+
+    .active {
+      text-decoration: underline;
+    }
+
+    /* Content section - 50/50 layout */
+    .content {
+      display: flex;
+      width: 100%;
+      height: calc(100vh - 100px);
+      border: 1px solid #000;
+      border-top: none;
+      overflow: hidden;
+    }
+
+    /* Left side: Image */
+    .image-container {
+      flex: 1;
+      overflow: hidden;
+    }
+
+    .main-image {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background-color: #000;
+      display: block;
+    }
+
+    /* Right side: Text content */
+    .overlay-content {
+      flex: 1;
+      background: #ffffff;
+      color: #222;
+      padding: 50px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      box-shadow: -6px 0 20px rgba(0, 0, 0, 0.1);
+      animation: fadeIn 0.8s ease-in-out;
+    }
+
+    .overlay-content h2 {
+      font-family: "Poppins", sans-serif;
+      font-size: 28px;
+      margin-bottom: 15px;
+      color: #1d4e89;
+    }
+
+    .overlay-content p {
+      font-family: "Open Sans", sans-serif;
+      font-size: 17px;
+      line-height: 1.7;
+      color: #444;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateX(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    @media (max-width: 900px) {
+      .content {
+        flex-direction: column;
+      }
+
+      .image-container,
+      .overlay-content {
+        flex: none;
+        width: 100%;
+        height: 50%;
+      }
+
+      .overlay-content {
+        padding: 30px;
+      }
+
+      .overlay-content h2 {
+        font-size: 22px;
+      }
+
+      .overlay-content p {
+        font-size: 15px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1 class="title">MUNICIPALITY OF TARAKA</h1>
+    <nav class="nav">
+      <span class="active" data-section="HOME">HOME</span>
+      <span data-section="TRADITION">TRADITION</span>
+      <span data-section="PROGRESS">PROGRESS</span>
+      <span data-section="UNITY">UNITY</span>
+    </nav>
+  </div>
+
+  <div class="content">
+    <div class="image-container">
+      <img src="/home.jpg" alt="HOME" class="main-image" id="mainImage" />
+    </div>
+    <div class="overlay-content fade-in" id="overlayContent">
+      <h2>Welcome to the Municipality of Taraka</h2>
+      <p>
+        Nestled in the heart of Lanao del Sur, the Municipality of Taraka
+        stands as a symbol of unity, resilience, and progress. It is a place
+        where the beauty of nature meets the richness of Maranao heritage —
+        from the serene landscapes to the vibrant communities that celebrate
+        faith and culture. Taraka continues to thrive as one of the proud
+        municipalities that preserve the true spirit of the Maranao people.
+      </p>
+    </div>
+  </div>
+
+  <script>
+    const images = {
+      HOME: "/home.jpg",
+      TRADITION: "/tradition.jpg",
+      PROGRESS: "/progress.jpg",
+      UNITY: "/unity.jpg",
+    };
+
+    const content = {
+      HOME: `
+        <h2>Welcome to the Municipality of Taraka</h2>
+        <p>
+          Nestled in the heart of Lanao del Sur, the Municipality of Taraka
+          stands as a symbol of unity, resilience, and progress. It is a place
+          where the beauty of nature meets the richness of Maranao heritage —
+          from the serene landscapes to the vibrant communities that celebrate
+          faith and culture. Taraka continues to thrive as one of the proud
+          municipalities that preserve the true spirit of the Maranao people.
+        </p>
+      `,
+      TRADITION: `
+        <h2>Maranao People: History, Culture & Traditions</h2>
+        <p>
+          The Maranao people are known for their rich culture, intricate art,
+          and deep traditions that have been passed down through generations.
+          Their heritage continues to shape the identity and pride of Taraka,
+          seen in every woven fabric, every graceful dance, and every story that
+          carries the wisdom of their ancestors.
+        </p>
+      `,
+      PROGRESS: `
+        <h2>Ongoing Development and Growth</h2>
+        <p>
+          Taraka is continuously moving forward toward a future of sustainable
+          progress and inclusive development. With its growing infrastructure,
+          educational opportunities, and community-driven initiatives, the
+          municipality strives to uplift every citizen while maintaining balance
+          with its cultural roots. Innovation and tradition walk hand in hand as
+          Taraka builds a stronger and more prosperous tomorrow.
+        </p>
+      `,
+      UNITY: `
+        <h2>Working Together for a Better Taraka</h2>
+        <p>
+          The true strength of Taraka lies in its people — a community built on
+          trust, compassion, and cooperation. Through the collective efforts of
+          its citizens, leaders, and youth, Taraka fosters unity that transcends
+          differences. Together, they uphold the Maranao values of kinship and
+          solidarity, ensuring that every achievement is a shared success and
+          every challenge is faced as one.
+        </p>
+      `,
+    };
+
+    const navItems = document.querySelectorAll(".nav span");
+    const mainImage = document.getElementById("mainImage");
+    const overlayContent = document.getElementById("overlayContent");
+
+    navItems.forEach((item) => {
+      item.addEventListener("click", () => {
+        document.querySelector(".nav .active")?.classList.remove("active");
+        item.classList.add("active");
+
+        const section = item.getAttribute("data-section");
+        mainImage.src = images[section];
+        mainImage.alt = section;
+
+        overlayContent.innerHTML = content[section];
+        overlayContent.classList.remove("fade-in");
+        void overlayContent.offsetWidth; // reset animation
+        overlayContent.classList.add("fade-in");
+      });
+    });
+  </script>
+</body>
+</html>
